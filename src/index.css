@@ -1,0 +1,93 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    background: #f7f8fc;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  @media print {
+    aside,
+    header,
+    [role="navigation"],
+    button {
+      display: none !important;
+    }
+
+    main,
+    main > div {
+      margin: 0 !important;
+      max-width: none !important;
+      width: 100% !important;
+    }
+
+    body {
+      background: white;
+    }
+
+    #campaign-report {
+      box-shadow: none;
+    }
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main section {
+  animation: enter 0.45s ease-out both;
+}
+
+main section:nth-of-type(2) {
+  animation-delay: 0.05s;
+}
+
+main section:nth-of-type(3) {
+  animation-delay: 0.1s;
+}
+
+main section:nth-of-type(4) {
+  animation-delay: 0.15s;
+}

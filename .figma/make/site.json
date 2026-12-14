@@ -1,0 +1,10 @@
+{
+  "description": "Connect brands, agencies, and influencers to discover partnerships, manage campaigns and contracts, process payments, and track performance in one marketplace.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
